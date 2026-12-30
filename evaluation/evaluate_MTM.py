@@ -21,7 +21,6 @@ from typing import Dict, List, Tuple, Optional
 
 import numpy as np
 import matplotlib.pyplot as plt
-from scipy.spatial.distance import euclidean
 from scipy.signal import find_peaks
 from scipy.ndimage import gaussian_filter1d
 
@@ -113,7 +112,7 @@ def calculate_upper_lower_distance(
     pred_smooth = gaussian_filter1d(pred_mag, sigma=sigma)
 
     # --- Alignment ------------------------------------------------------------
-    _, path = ddtw(gt_smooth, pred_smooth, dist=euclidean)
+    _, path = ddtw(gt_smooth, pred_smooth)
 
     # --- Detect extrema -------------------------------------------------------
     peaks_gt, _ = find_peaks(gt_smooth)
